@@ -22,10 +22,13 @@
     "packages/*/src",
     "packages/*/test",
     "examples/*/src",
-    "examples/*/test"
+    "examples/*/test",
+    "curriculum/*.ts",
+    "curriculum/*.test.ts",
+    "scripts/*.ts"
   ],
   "exclude": [
-    "examples/04-mcp-server",
+    "examples/15-mcp-server",
     "apps"
   ]
 }

@@ -39,4 +39,4 @@ jobs:
         run: npm ci && npm run eval
       - uses: actions/upload-artifact@v4
         if: ${{ always() && vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
-        with: { name: eval-results, path: examples/05-evals/evals/results }
+        with: { name: eval-results, path: examples/16-evals/evals/results }

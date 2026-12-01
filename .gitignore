@@ -5,3 +5,5 @@ dist
 .env
 *.log
 **/evals/results/
+ux/*.png
+ux/report.json

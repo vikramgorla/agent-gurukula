@@ -2,20 +2,28 @@
   "name": "agent-gurukula",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*", "examples/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "examples/*",
+    "apps/*"
+  ],
   "scripts": {
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.workers.json",
-    "test": "vitest run",
-    "eval": "npm run eval -w examples/05-evals",
+    "test": "tsx scripts/build-curriculum.ts --check && vitest run",
+    "eval": "npm run eval -w examples/16-evals",
     "dev": "npm run dev -w apps/site",
-    "deploy": "npm run deploy -w apps/site"
+    "deploy": "npm run deploy -w apps/site",
+    "curriculum": "tsx scripts/build-curriculum.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261129.1",
     "@types/node": "^22",
+    "axe-core": "^4.14.1",
+    "marked": "^18.4.0",
     "tsx": "^4",
     "typescript": "^5.9",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "zod": "^4.6.7"

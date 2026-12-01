@@ -9,9 +9,9 @@
   },
   "dependencies": {
     "@gurukula/karta": "*",
-    "@gurukula/02-structured-output": "*",
-    "@gurukula/03-agent-loop": "*",
-    "@gurukula/04-mcp-server": "*"
+    "@gurukula/13-structured-output": "*",
+    "@gurukula/14-agent-loop": "*",
+    "@gurukula/15-mcp-server": "*"
   },
   "devDependencies": {
     "wrangler": "^4.170.0"
