@@ -1,0 +1,19 @@
+{
+  "name": "@gurukula/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "wrangler deploy --dry-run --outdir dist"
+  },
+  "dependencies": {
+    "@gurukula/karta": "*",
+    "@gurukula/02-structured-output": "*",
+    "@gurukula/03-agent-loop": "*",
+    "@gurukula/04-mcp-server": "*"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

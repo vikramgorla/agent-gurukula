@@ -1,0 +1,23 @@
+{
+  "name": "agent-gurukula",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "examples/*", "apps/*"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.workers.json",
+    "test": "vitest run",
+    "eval": "npm run eval -w examples/05-evals",
+    "dev": "npm run dev -w apps/site",
+    "deploy": "npm run deploy -w apps/site"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@types/node": "^22",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

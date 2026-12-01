@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      agent-stack:
+        patterns: ["agents", "@modelcontextprotocol/*", "ai", "@ai-sdk/*", "@ag-ui/*", "zod", "wrangler"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

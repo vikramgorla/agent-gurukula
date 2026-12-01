@@ -1,0 +1,7 @@
+{
+  "name": "@gurukula/01-tool-calling",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "tsx src/main.ts", "dry": "tsx src/main.ts --dry-run" },
+  "dependencies": {}
+}

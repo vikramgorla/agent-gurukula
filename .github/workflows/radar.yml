@@ -1,0 +1,29 @@
+name: radar
+on:
+  schedule: [{ cron: "41 6 * * 1" }]   # Mondays
+  workflow_dispatch:
+permissions: { issues: write }
+jobs:
+  open-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect latest versions
+        run: |
+          {
+            echo "## Package versions this week"
+            for p in agents @modelcontextprotocol/server @modelcontextprotocol/ext-apps @ag-ui/core ai zod wrangler; do
+              echo "- \`$p\` → $(npm view $p version)"
+            done
+            echo
+            echo "## Check"
+            echo "- [ ] MCP spec & blog: https://blog.modelcontextprotocol.io"
+            echo "- [ ] AG-UI releases: https://github.com/ag-ui-protocol/ag-ui/releases"
+            echo "- [ ] A2A releases: https://github.com/a2aproject/A2A/releases"
+            echo "- [ ] Cloudflare Agents changelog: https://developers.cloudflare.com/changelog/product/agents/"
+            echo "- [ ] AI SDK releases: https://github.com/vercel/ai/releases"
+            echo
+            echo "Triage: anything that changes a lesson → open a task; anything new → add to docs/CATALOG.md."
+          } > body.md
+      - run: gh issue create --title "Agent radar — $(date +%F)" --body-file body.md --label radar || gh issue create --title "Agent radar — $(date +%F)" --body-file body.md
+        env: { GH_TOKEN: "${{ github.token }}" }

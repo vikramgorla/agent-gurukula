@@ -1,0 +1,7 @@
+{
+  "name": "@gurukula/05-evals",
+  "private": true,
+  "type": "module",
+  "scripts": { "eval": "tsx --env-file-if-exists=../../.env src/run.ts" },
+  "dependencies": { "@gurukula/karta": "*", "zod": "^4.6.7" }
+}
