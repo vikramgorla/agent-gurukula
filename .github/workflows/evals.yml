@@ -1,21 +1,42 @@
 name: evals
+# Live evals against the real model. Auth = Workload Identity Federation:
+# GitHub mints an OIDC token for this run, Anthropic exchanges it for a
+# short-lived access token. No API key is stored in this repo.
+# The federation rule only allows branch `main` with events schedule + workflow_dispatch.
 on:
   schedule: [{ cron: "17 3 * * *" }]   # nightly
   workflow_dispatch:
-  pull_request:
-    paths: ["examples/02-*/src/**", "examples/03-*/src/**", "examples/05-*/src/**", "packages/karta/src/**"]
+permissions:
+  id-token: write   # lets the job request a GitHub OIDC token
+  contents: read
 jobs:
   eval:
     runs-on: ubuntu-latest
+    env:
+      # Not secrets — identifiers. Set under Settings → Secrets and variables → Actions → Variables.
+      ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+      ANTHROPIC_IDENTITY_TOKEN_FILE: /tmp/gha-jwt
+      EVAL_TRIALS: 2
     steps:
+      - name: Skip if workload identity is not configured
+        if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID == '' }}
+        run: echo "::notice::ANTHROPIC_FEDERATION_RULE_ID variable not set — skipping live evals."
       - uses: actions/checkout@v4
+        if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
       - uses: actions/setup-node@v4
+        if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
         with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npm run eval
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          EVAL_TRIALS: 2
+      - name: Fetch GitHub OIDC token for Anthropic
+        if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
+        run: |
+          curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+            | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+      - if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
+        run: npm ci && npm run eval
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
         with: { name: eval-results, path: examples/05-evals/evals/results }

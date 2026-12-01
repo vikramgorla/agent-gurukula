@@ -21,6 +21,11 @@ EVAL_TRIALS=3 MODEL=claude-sonnet-5-5 npm run eval   # compare models / measure 
 ```
 Exit code is non-zero below `EVAL_THRESHOLD` (default 0.8) → drop-in CI gate.
 
+**In GitHub Actions there is no API key.** `.github/workflows/evals.yml` uses *Workload Identity Federation*:
+GitHub mints a short-lived OIDC token for the run, `packages/karta/src/wif.ts` exchanges it at
+`POST /v1/oauth/token` (RFC 7523 jwt-bearer) for an `sk-ant-oat01-…` token that expires in minutes.
+The federation rule in the Claude Console only accepts this repo, branch `main`, events `schedule` + `workflow_dispatch`.
+
 ## Exercises
 1. Run the suite on two models; build a small cost × score table.
 2. Add an LLM-judge case for the planner: "recommendation is consistent with the weather tool's output".

@@ -6,18 +6,20 @@
  * Exits 1 if the overall score drops below EVAL_THRESHOLD (default 0.8) → usable as a CI gate.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { anthropic, runAgent } from "@gurukula/karta";
+import { runAgent } from "@gurukula/karta";
+import { anthropicFromEnv } from "@gurukula/karta/wif";
 import { extractEvent } from "../../02-structured-output/src/extract.js";
 import { PLANNER_SYSTEM, plannerTools } from "../../03-agent-loop/src/tools.js";
 import { TODAY, extractionCases, plannerCases } from "./cases.js";
 import { efficiency, fieldsMatch, trajectory, type Score } from "./scorers.js";
 
-const key = process.env.ANTHROPIC_API_KEY;
-if (!key) {
-  console.error("Set ANTHROPIC_API_KEY (offline scorer tests run with `npm test`).");
+// API key locally; Workload Identity Federation (no stored key) in GitHub Actions.
+const maybeModel = anthropicFromEnv();
+if (!maybeModel) {
+  console.error("No credentials: set ANTHROPIC_API_KEY, or the ANTHROPIC_* workload identity vars (offline tests: `npm test`).");
   process.exit(2);
 }
-const model = anthropic({ apiKey: key, model: process.env.MODEL });
+const model = maybeModel;
 const trials = Number(process.env.EVAL_TRIALS ?? 1);
 const threshold = Number(process.env.EVAL_THRESHOLD ?? 0.8);
 

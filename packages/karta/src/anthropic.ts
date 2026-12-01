@@ -6,7 +6,10 @@ import type { ContentBlock, Model, ModelRequest, ModelResponse, StopReason } fro
  * Works in Node 18+, Bun, Deno and Cloudflare Workers.
  */
 export function anthropic(opts: {
-  apiKey: string;
+  /** Static API key (x-api-key). */
+  apiKey?: string;
+  /** Or: short-lived bearer token provider, e.g. Workload Identity Federation (see wif.ts). */
+  getToken?: () => Promise<string>;
   model?: string;
   baseUrl?: string; // e.g. a Cloudflare AI Gateway URL
 }): Model {
@@ -25,12 +28,15 @@ export function anthropic(opts: {
       if (req.tools?.length) body.tools = req.tools;
       if (req.toolChoice) body.tool_choice = req.toolChoice;
 
+      const auth: Record<string, string> = opts.getToken
+        ? { authorization: `Bearer ${await opts.getToken()}` }
+        : { "x-api-key": opts.apiKey ?? "" };
       const res = await fetch(`${baseUrl}/v1/messages`, {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          "x-api-key": opts.apiKey,
           "anthropic-version": "2023-06-01",
+          ...auth,
         },
         body: JSON.stringify(body),
       });

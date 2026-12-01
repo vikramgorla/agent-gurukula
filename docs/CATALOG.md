@@ -95,6 +95,7 @@ Mental model: **A2A** (agents talk to agents) → **MCP** (agents use tools) →
 | Model routing & fallbacks; cost/latency budgets | 📋 15 |
 | Security: prompt injection ("lethal trifecta"), least-privilege tools, sandboxing, secrets | 📋 16 |
 | Guardrails: input/output classifiers, PII redaction | 📋 16 |
+| Workload Identity Federation: keyless auth to the Claude API from CI/cloud (OIDC → short-lived token) | ✅ 05, 📋 16 |
 
 ## 7. Frameworks to know (pick one, understand all)
 
