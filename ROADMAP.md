@@ -35,7 +35,7 @@
 | Rhythm | What happens | How |
 |---|---|---|
 | Every push | typecheck + offline tests | `ci.yml` |
-| Push to `main` | deploy Gurukula app | `deploy.yml` |
+| Push to `main` | deploy the site | Cloudflare Workers Builds |
 | Nightly | live eval suite on the pinned model; fails loudly on regressions | `evals.yml` |
 | Weekly | Renovate/Dependabot PRs for `agents`, `@modelcontextprotocol/*`, `ai`, `zod`; CI tells you what broke | `dependabot.yml` |
 | Weekly | "What changed in agents" issue: spec releases (MCP, AG-UI, A2A), SDK changelogs → triage into lessons | `radar.yml` opens an issue; a scheduled Claude task can fill it |

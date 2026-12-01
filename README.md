@@ -7,7 +7,7 @@ Every lesson = **docs + runnable TypeScript + tests + a live demo** on Cloudflar
 
 - 🗺️ **[docs/CATALOG.md](docs/CATALOG.md)** — every technique, grouped by layer
 - 🧭 **[ROADMAP.md](ROADMAP.md)** — lesson order, status, and how this repo stays current
-- 🌐 **Live:** `https://agent-gurukula.<your-subdomain>.workers.dev` (try-it forms + `/mcp` endpoint)
+- 🌐 **Live:** https://agent-gurukula.vikram-gorla.workers.dev (try-it forms + `/mcp` endpoint)
 
 ## Lessons
 
@@ -44,13 +44,13 @@ npm run dev                      # Gurukula app at http://localhost:8787
 ```
 
 ## Deploy (Cloudflare)
-```bash
-cd apps/site
-npx wrangler login
-npx wrangler secret put ANTHROPIC_API_KEY
-npx wrangler deploy
-```
-Or push to `main` and let `.github/workflows/deploy.yml` do it (needs `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` repo secrets).
+Deploys happen automatically: **Cloudflare Workers Builds** watches `main`, runs `npm ci && npm test`, then
+`wrangler deploy --config apps/site/wrangler.jsonc`. No GitHub secrets or API tokens in this repo.
+
+Live: https://agent-gurukula.vikram-gorla.workers.dev · MCP: `/mcp`
+
+The try-it forms need `ANTHROPIC_API_KEY` set as a secret on the Worker (dashboard → Worker → Settings → Variables and secrets).
+Manual deploy, if ever needed: `cd apps/site && npx wrangler deploy`.
 
 ## Principles
 1. **Protocol first, framework second.** Build it by hand (01–05), then rebuild with AI SDK / Cloudflare Agents / Claude Agent SDK and compare.
