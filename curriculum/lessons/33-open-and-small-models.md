@@ -23,6 +23,19 @@ sources:
   - { title: "Hinton, Vinyals & Dean, Distilling the Knowledge in a Neural Network (2015)", url: "https://arxiv.org/abs/1503.02531" }
   - { title: "DeepSeek-AI, DeepSeek-R1 (2025)", url: "https://arxiv.org/abs/2501.12948" }
   - { title: "Ollama", url: "https://ollama.com" }
+quiz:
+  - q: "Distillation trains a small model to\u2026"
+    a: ["Imitate a large teacher model", "Delete weights", "Run without data", "Draw images"]
+    c: 0
+    why: "Hinton and colleagues, 2015."
+  - q: "LoRA fine-tunes a model by\u2026"
+    a: ["Training small adapter matrices", "Retraining every weight", "Adding more GPUs", "Changing the tokenizer"]
+    c: 0
+    why: "Cheap adaptation."
+  - q: "A good reason to choose a small open model is\u2026"
+    a: ["Privacy, offline use or low fixed cost", "Hardest reasoning tasks", "Longest agent runs", "Fashion"]
+    c: 0
+    why: "Route by difficulty."
 updated: "2026-12-01"
 ---
 ## Story

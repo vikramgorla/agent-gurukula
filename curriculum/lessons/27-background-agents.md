@@ -22,6 +22,19 @@ sources:
   - { title: "OpenHands, Background agents for coding tasks", url: "https://www.openhands.dev/blog/background-agents-for-coding-tasks" }
   - { title: "Ona, Self-Driving Codebases white paper (2026)", url: "https://ona.com/files/background_agents_white_paper.pdf" }
   - { title: "Anthropic, 2026 Agentic Coding Trends Report", url: "https://claude.com/resources/guides/2026-agentic-coding-trends-report" }
+quiz:
+  - q: "A background agent's output is usually\u2026"
+    a: ["A reviewable pull request or report", "A silent change to production", "A phone call", "Nothing"]
+    c: 0
+    why: "Always reviewable."
+  - q: "What becomes the bottleneck when agents write code at scale?"
+    a: ["Typing speed", "Reviewing and verifying", "Electricity", "Naming files"]
+    c: 1
+    why: "So scope tasks small and keep tests strong."
+  - q: "How are background agents usually triggered?"
+    a: ["By events like issues, schedules or alerts", "Only by voice", "By rebooting", "Manually every minute"]
+    c: 0
+    why: "Nobody at the keyboard."
 updated: "2026-12-01"
 ---
 ## Story

@@ -13,6 +13,19 @@ sources:
   - { title: "Brown et al., Language Models are Few-Shot Learners (GPT-3, 2020)", url: "https://arxiv.org/abs/2005.14165" }
   - { title: "Kaplan et al., Scaling Laws for Neural Language Models (2020)", url: "https://arxiv.org/abs/2001.08361" }
   - { title: "Holtzman et al., The Curious Case of Neural Text Degeneration (top-p sampling, 2019)", url: "https://arxiv.org/abs/1904.09751" }
+quiz:
+  - q: "A language model is trained to\u2026"
+    a: ["Answer questions politely", "Predict the next token", "Search the web", "Translate only"]
+    c: 1
+    why: "Everything else emerges from next-token prediction at scale."
+  - q: "Lowering the temperature makes sampling\u2026"
+    a: ["More random", "More predictable", "Slower only", "Use more tokens"]
+    c: 1
+    why: "Low temperature sharpens the distribution toward the most likely token."
+  - q: "Scaling laws (2020) showed that\u2026"
+    a: ["Bigger is always worse", "Loss falls predictably with more parameters, data and compute", "Only data matters", "Models stop improving at 1B parameters"]
+    c: 1
+    why: "That predictability set off the race to scale."
 updated: "2026-12-01"
 ---
 ## Story

@@ -29,13 +29,31 @@ with sync_playwright() as p:
                     page.add_script_tag(content=AXE)
                     res = page.evaluate("async () => (await axe.run(document,{resultTypes:['violations']})).violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,help:v.help,first:v.nodes[0].target.join(' ')}))")
                     report["axe"][u] = res
-        # interactions on home
+        # interactions on home: peek in place, dice, threads, in-place navigation
         page.goto(BASE + "/", wait_until="networkidle")
-        page.click('.cell[data-n="9"]')
-        t = page.text_content("#c-title"); report["interactions"].append({"vp": name, "tap 9 shows": t})
-        page.click("#dice"); report["interactions"].append({"vp": name, "dice": page.text_content("#c-progress")})
+        page.click('.cell[data-n="9"]'); page.wait_for_timeout(700)
+        report["interactions"].append({"vp": name, "tap 9 peeks": page.text_content("#pk-title"), "zoom": page.evaluate("() => document.getElementById('camera').style.transform")})
+        page.click("#pk-close"); page.wait_for_timeout(300)
+        page.click("#roll"); page.wait_for_timeout(5500)
+        report["interactions"].append({"vp": name, "dice": page.text_content("#dice-msg"), "pos": page.text_content("#hud-pos")})
         page.click('[data-thread="security"]'); dim = page.evaluate("() => document.querySelectorAll('.cell.dim').length")
         report["interactions"].append({"vp": name, "thread security dims": dim})
+        page.click("#z-fit"); page.wait_for_timeout(700); page.click('.cell[data-n="12"]'); page.wait_for_timeout(700); page.click("#pk-open"); page.wait_for_timeout(1800)
+        report["interactions"].append({"vp": name, "entered": page.evaluate("() => location.pathname"), "visual": page.evaluate("() => document.querySelector('.visual').children.length")})
+        errors.clear()
+        # quiz: answer all three correctly
+        for i in range(3):
+            page.evaluate(f"() => {{ const f=document.querySelectorAll('#quiz .q')[{i}]; f.querySelector(`.opt[data-j='${{f.dataset.c}}']`).click(); }}")
+        report["interactions"].append({"vp": name, "quiz won": page.evaluate("() => document.getElementById('quiz-end').classList.contains('won')"), "msg": page.text_content("#quiz-msg")})
+        # guru
+        page.click("#guru-open"); page.fill("#guru-in", "What is a tool call?"); page.press("#guru-in", "Enter"); page.wait_for_timeout(2500)
+        report["interactions"].append({"vp": name, "guru": page.evaluate("() => [...document.querySelectorAll('.g-guru')].pop().textContent.slice(0,80)")})
+        page.screenshot(path=f"ux/{name}_guru.png")
+        page.add_script_tag(content=AXE)
+        report["axe"][name + " lesson+guru"] = page.evaluate("async () => (await axe.run(document,{resultTypes:['violations']})).violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,help:v.help,first:v.nodes[0].target.join(' ')}))")
+        page.click("#guru-close"); page.click("#back-board"); page.wait_for_timeout(1800)
+        report["interactions"].append({"vp": name, "back": page.evaluate("() => location.pathname + location.search"), "errors": list(errors)})
+        page.screenshot(path=f"ux/{name}_back.png")
         ctx.close()
     b.close()
 json.dump(report, open("ux/report.json", "w"), indent=1)

@@ -54,6 +54,9 @@ export const LessonMeta = z.object({
   example: z.string().optional(),
   live: z.string().optional(),
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).min(1),
+  quiz: z
+    .array(z.object({ q: z.string().min(8), a: z.array(z.string()).length(4), c: z.number().int().min(0).max(3), why: z.string().min(8) }))
+    .length(3),
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 export type LessonMeta = z.infer<typeof LessonMeta>;
@@ -70,4 +73,5 @@ export const SECTION_TITLES: Record<(typeof SECTIONS)[number], string> = {
 export type Lesson = LessonMeta & {
   html: Record<(typeof SECTIONS)[number], string>;
   text: string; // plain-text body for search, MCP and llms.txt
+  year: number; // first year in the era, for the timeline
 };

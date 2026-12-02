@@ -12,6 +12,19 @@ visual: voice
 sources:
   - { title: "Radford et al., Robust Speech Recognition via Large-Scale Weak Supervision (Whisper, 2022)", url: "https://arxiv.org/abs/2212.04356" }
   - { title: "MDN, Web Speech API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" }
+quiz:
+  - q: "A classic voice assistant chains\u2026"
+    a: ["Speech-to-text, language model, text-to-speech", "Only a language model", "Two image models", "A database and a printer"]
+    c: 0
+    why: "Three models in a row; realtime models merge them."
+  - q: "Barge-in means\u2026"
+    a: ["The agent interrupts you", "The agent stops talking when you interrupt", "Recording without consent", "Muting the microphone"]
+    c: 1
+    why: "Natural conversation needs instant stopping."
+  - q: "Whisper (2022) is a model for\u2026"
+    a: ["Speech recognition", "Image generation", "Payments", "Search ranking"]
+    c: 0
+    why: "Trained on 680,000 hours of audio, with open weights."
 updated: "2026-12-01"
 ---
 ## Story

@@ -12,6 +12,19 @@ visual: fuzzy
 sources:
   - { title: "Zadeh, Fuzzy Sets (Information and Control, 1965)", url: "https://doi.org/10.1016/S0019-9958(65)90241-X" }
   - { title: "Paul Graham, A Plan for Spam (2002)", url: "https://www.paulgraham.com/spam.html" }
+quiz:
+  - q: "In fuzzy logic, a room at 24\u00b0C can be\u2026"
+    a: ["Only warm or not warm", "0.7 warm and 0.2 hot at once", "Undefined", "Always hot"]
+    c: 1
+    why: "Fuzzy sets give degrees of membership between 0 and 1."
+  - q: "What does Bayes' theorem let you do?"
+    a: ["Sort lists faster", "Update a belief when new evidence arrives", "Compress images", "Prove a program correct"]
+    c: 1
+    why: "It turns P(evidence | hypothesis) and a prior into P(hypothesis | evidence)."
+  - q: "Why is naive Bayes called naive?"
+    a: ["It was written by students", "It assumes words are independent of each other", "It ignores probabilities", "It only works in English"]
+    c: 1
+    why: "The independence assumption is wrong, but the filter still works well."
 updated: "2026-12-01"
 ---
 ## Story

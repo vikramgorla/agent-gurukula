@@ -12,6 +12,19 @@ visual: linefit
 sources:
   - { title: "Samuel, Some Studies in Machine Learning Using the Game of Checkers (1959)", url: "https://doi.org/10.1147/rd.33.0210" }
   - { title: "Google Machine Learning Crash Course", url: "https://developers.google.com/machine-learning/crash-course" }
+quiz:
+  - q: "What does gradient descent do?"
+    a: ["Adds more data", "Nudges parameters to reduce the loss", "Draws the decision boundary by hand", "Removes outliers"]
+    c: 1
+    why: "Measure the error, step the parameters downhill, repeat."
+  - q: "A learning rate that is too large will\u2026"
+    a: ["Train faster and better", "Overshoot and can diverge", "Never change the weights", "Make the model smaller"]
+    c: 1
+    why: "Big steps jump past the minimum; try it in the line-fitting visual."
+  - q: "Overfitting means the model\u2026"
+    a: ["Is too simple", "Memorised the training data instead of the pattern", "Has no parameters", "Runs out of memory"]
+    c: 1
+    why: "Always check on held-out data the model never saw."
 updated: "2026-12-01"
 ---
 ## Story

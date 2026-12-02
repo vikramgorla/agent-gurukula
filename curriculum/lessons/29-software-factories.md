@@ -24,6 +24,19 @@ sources:
   - { title: "Factory.ai, What is a software factory? The architecture", url: "https://factory.ai/articles/what-is-a-software-factory-architecture" }
   - { title: "Qodo, What is a software factory?", url: "https://www.qodo.ai/?p=23009" }
   - { title: "Gartner, Innovation Insight: AI Software Factories (2026)", url: "https://www.gartner.com/en/documents/8397881" }
+quiz:
+  - q: "An AI software factory is\u2026"
+    a: ["A repeatable system where agents do defined work through checks and review", "A building full of servers", "A single prompt", "A code editor theme"]
+    c: 0
+    why: "Vercel's definition."
+  - q: "Early adopters found the new bottleneck was\u2026"
+    a: ["Quality and verification", "Keyboard supply", "Domain names", "Fonts"]
+    c: 0
+    why: "Generation got fast; checking did not."
+  - q: "In a factory, humans mainly own\u2026"
+    a: ["Intent and approval", "Every line of code", "Nothing", "Only deployments"]
+    c: 0
+    why: "Engineers design the factory and its gates."
 updated: "2026-12-01"
 ---
 ## Story

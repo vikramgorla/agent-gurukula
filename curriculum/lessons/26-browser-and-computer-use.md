@@ -20,6 +20,19 @@ visual:
 sources:
   - { title: "Anthropic, Introducing computer use (October 2024)", url: "https://www.anthropic.com/news/3-5-models-and-computer-use" }
   - { title: "Xie et al., OSWorld benchmark (2024)", url: "https://arxiv.org/abs/2404.07972" }
+quiz:
+  - q: "A browser agent observes the page through\u2026"
+    a: ["Screenshots and, where possible, the accessibility tree", "Sound", "Only URLs", "Telepathy"]
+    c: 0
+    why: "The tree is cheaper and more exact on the web."
+  - q: "Why are browser agents especially exposed to prompt injection?"
+    a: ["They read whatever is on screen", "They are slow", "They use HTTPS", "They have no memory"]
+    c: 0
+    why: "Any page can contain instructions."
+  - q: "Which actions should pause for the human?"
+    a: ["Purchases, messages and sign-ins", "Scrolling", "Reading text", "Taking screenshots"]
+    c: 0
+    why: "Keep consent where it matters."
 updated: "2026-12-01"
 ---
 ## Story

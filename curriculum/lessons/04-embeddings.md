@@ -12,6 +12,19 @@ visual: embeddings
 sources:
   - { title: "Mikolov et al., Efficient Estimation of Word Representations in Vector Space (2013)", url: "https://arxiv.org/abs/1301.3781" }
   - { title: "Hochreiter & Schmidhuber, Long Short-Term Memory (1997)", url: "https://doi.org/10.1162/neco.1997.9.8.1735" }
+quiz:
+  - q: "In word2vec, king \u2212 man + woman lands near\u2026"
+    a: ["prince", "queen", "woman", "kingdom"]
+    c: 1
+    why: "Directions in the space carry relations like gender."
+  - q: "Cosine similarity measures\u2026"
+    a: ["How long two words are", "How closely two vectors point the same way", "How often words appear", "The number of dimensions"]
+    c: 1
+    why: "It is the most used comparison in AI search."
+  - q: "What problem did LSTMs address?"
+    a: ["Memory fading over long sequences", "Image resolution", "Slow disks", "Spam filtering"]
+    c: 0
+    why: "Gates let recurrent networks keep information for longer."
 updated: "2026-12-01"
 ---
 ## Story

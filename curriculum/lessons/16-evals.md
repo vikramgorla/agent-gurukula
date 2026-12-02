@@ -15,6 +15,19 @@ sources:
   - { title: "Zheng et al., Judging LLM-as-a-Judge with MT-Bench (2023)", url: "https://arxiv.org/abs/2306.05685" }
   - { title: "Yao et al., τ-bench (pass^k reliability, 2024)", url: "https://arxiv.org/abs/2406.12045" }
   - { title: "Jimenez et al., SWE-bench (2023)", url: "https://arxiv.org/abs/2310.06770" }
+quiz:
+  - q: "pass^k measures\u2026"
+    a: ["Success at least once in k tries", "Success every time in k tries", "Speed", "Cost"]
+    c: 1
+    why: "Reliability, which production agents need."
+  - q: "Which scorer should you try first?"
+    a: ["LLM-as-judge", "Deterministic checks like fields and schemas", "Asking users", "None"]
+    c: 1
+    why: "Cheapest and most trustworthy first."
+  - q: "In this course's first eval run, why did one case score 0.75?"
+    a: ["The model invented a date", "The exact-match scorer rejected a correct but differently worded location", "The API failed", "The tool crashed"]
+    c: 1
+    why: "A fuzzy scorer fixes it; see square 1."
 updated: "2026-12-01"
 ---
 ## Story

@@ -13,6 +13,19 @@ sources:
   - { title: "GitHub, How canvases make agentic workflows visible, steerable, and cost-efficient", url: "https://github.blog/ai-and-ml/github-copilot/how-canvases-make-agentic-workflows-visible-steerable-and-cost-efficient/" }
   - { title: "GitHub Docs, Working with canvas extensions", url: "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-canvas-extensions" }
   - { title: "Miro, Canvas 26 product highlights", url: "https://miro.com/blog/canvas-26-product-highlights/" }
+quiz:
+  - q: "The main benefit of an agent canvas over chat is\u2026"
+    a: ["Cheaper tokens only", "Shared, visible, steerable state", "Faster typing", "No need for models"]
+    c: 1
+    why: "You can see and correct the agent's work in place."
+  - q: "Presence on a canvas means\u2026"
+    a: ["Seeing where the agent is working", "A login screen", "Dark mode", "Offline mode"]
+    c: 0
+    why: "Visibility builds trust."
+  - q: "How do agents act on a canvas?"
+    a: ["Through capabilities like read_board and move_note", "By controlling your mouse", "They cannot", "By email"]
+    c: 0
+    why: "Tools over shared state."
 updated: "2026-12-01"
 ---
 ## Story

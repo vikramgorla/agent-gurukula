@@ -15,6 +15,19 @@ live: "/api/plan"
 sources:
   - { title: "Anthropic, Building effective agents (2024)", url: "https://www.anthropic.com/engineering/building-effective-agents" }
   - { title: "Vercel, AI SDK 6 (agents and tool approval)", url: "https://vercel.com/blog/ai-sdk-6" }
+quiz:
+  - q: "An agent loop stops when\u2026"
+    a: ["The model makes no more tool calls (or a limit is hit)", "The first tool returns", "The user closes the tab only", "Never"]
+    c: 0
+    why: "Plus max steps and budgets as safety nets."
+  - q: "What should happen when a tool throws an error?"
+    a: ["Crash the whole run", "Return the error to the model as a result", "Hide it", "Restart the server"]
+    c: 1
+    why: "Errors are observations the model can act on."
+  - q: "Which tool should require human approval?"
+    a: ["get_weather", "send_group_message", "add two numbers", "read the time"]
+    c: 1
+    why: "Anything with side effects people care about."
 updated: "2026-12-01"
 ---
 ## Story

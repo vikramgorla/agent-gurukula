@@ -23,6 +23,19 @@ sources:
   - { title: "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)", url: "https://arxiv.org/abs/2005.11401" }
   - { title: "Anthropic, Introducing Contextual Retrieval (2024)", url: "https://www.anthropic.com/news/contextual-retrieval" }
   - { title: "Cloudflare Vectorize documentation", url: "https://developers.cloudflare.com/vectorize/" }
+quiz:
+  - q: "The order of a RAG pipeline is\u2026"
+    a: ["Generate, then retrieve", "Chunk, embed, index, retrieve, generate", "Train, deploy, chat", "Embed, delete, answer"]
+    c: 1
+    why: "Retrieve the right passages first, then answer from them."
+  - q: "Why ask the model to cite retrieved chunks?"
+    a: ["To use more tokens", "So answers are grounded and checkable", "Because vectors require it", "To slow it down"]
+    c: 1
+    why: "Citations let people verify the answer."
+  - q: "Which trick often fixes pure vector-search misses?"
+    a: ["Hybrid search with keywords plus reranking", "Higher temperature", "Bigger fonts", "Removing documents"]
+    c: 0
+    why: "Exact terms and a second-pass reranker catch what similarity alone misses."
 updated: "2026-12-01"
 ---
 ## Story

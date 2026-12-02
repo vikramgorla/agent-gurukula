@@ -22,6 +22,19 @@ sources:
   - { title: "Cloudflare Agents documentation", url: "https://developers.cloudflare.com/agents/" }
   - { title: "Cloudflare Durable Objects", url: "https://developers.cloudflare.com/durable-objects/" }
   - { title: "Cloudflare Workflows", url: "https://developers.cloudflare.com/workflows/" }
+quiz:
+  - q: "Cloudflare's Agents SDK builds each agent on\u2026"
+    a: ["A Durable Object with its own storage", "A static file", "A spreadsheet", "A cron job only"]
+    c: 0
+    why: "Stateful, wakes on requests or schedules, hibernates when idle."
+  - q: "Why do agents need durability?"
+    a: ["To remember, wait and wake up across days", "To render faster", "To avoid models", "To compress images"]
+    c: 0
+    why: "Conversations and jobs outlive one request."
+  - q: "A hibernating durable agent costs\u2026"
+    a: ["Nothing while idle", "Double", "The same as running", "A fixed monthly fee only"]
+    c: 0
+    why: "It sleeps until something wakes it."
 updated: "2026-12-01"
 ---
 ## Story

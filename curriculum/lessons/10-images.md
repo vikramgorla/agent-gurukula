@@ -13,6 +13,19 @@ sources:
   - { title: "Radford et al., CLIP: Learning Transferable Visual Models From Natural Language Supervision (2021)", url: "https://arxiv.org/abs/2103.00020" }
   - { title: "Ho, Jain & Abbeel, Denoising Diffusion Probabilistic Models (2020)", url: "https://arxiv.org/abs/2006.11239" }
   - { title: "Rombach et al., High-Resolution Image Synthesis with Latent Diffusion Models (2021)", url: "https://arxiv.org/abs/2112.10752" }
+quiz:
+  - q: "Diffusion models generate images by\u2026"
+    a: ["Drawing strokes left to right", "Removing noise step by step", "Copying training images", "Searching the web"]
+    c: 1
+    why: "Start from noise; predict and remove it, guided by text."
+  - q: "CLIP learned to\u2026"
+    a: ["Compress video", "Put images and captions in the same embedding space", "Translate speech", "Play chess"]
+    c: 1
+    why: "That shared space made text-guided image generation possible."
+  - q: "In the denoising visual, what appears first?"
+    a: ["Fine details", "Big coarse shapes", "Text labels", "Nothing until the end"]
+    c: 1
+    why: "Coarse structure emerges long before detail."
 updated: "2026-12-01"
 ---
 ## Story

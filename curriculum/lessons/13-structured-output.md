@@ -15,6 +15,19 @@ sources:
   - { title: "OpenAI, Introducing Structured Outputs in the API (2024)", url: "https://openai.com/index/introducing-structured-outputs-in-the-api/" }
   - { title: "Zod documentation", url: "https://zod.dev" }
   - { title: "Standard Schema", url: "https://standardschema.dev" }
+quiz:
+  - q: "One Zod schema gives you\u2026"
+    a: ["Only a TypeScript type", "JSON Schema for the model, runtime validation and the TS type", "A database", "Faster GPUs"]
+    c: 1
+    why: "One definition, three jobs, no drift."
+  - q: "If the model's JSON fails validation, a good harness\u2026"
+    a: ["Crashes", "Sends the error back and lets it repair, a bounded number of times", "Retries forever", "Ignores the field"]
+    c: 1
+    why: "Validate and repair, with a limit."
+  - q: "Constrained decoding guarantees\u2026"
+    a: ["Valid syntax against the schema", "Correct facts", "Short answers", "No hallucinations ever"]
+    c: 0
+    why: "Syntax yes; meaning still needs validation and evals."
 updated: "2026-12-01"
 ---
 ## Story

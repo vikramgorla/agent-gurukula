@@ -42,3 +42,12 @@ describe("curriculum integrity", () => {
     for (const l of lessons) if (l.example) expect(existsSync(l.example), l.example).toBe(true);
   });
 });
+
+describe("quizzes", () => {
+  it("every square has 3 questions with 4 distinct options", () => {
+    for (const l of lessons) {
+      expect(l.quiz).toHaveLength(3);
+      for (const q of l.quiz) expect(new Set(q.a).size, `${l.n}: ${q.q}`).toBe(4);
+    }
+  });
+});

@@ -13,6 +13,19 @@ sources:
   - { title: "Anthropic, Effective context engineering for AI agents (2025)", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" }
   - { title: "Liu et al., Lost in the Middle (2023)", url: "https://arxiv.org/abs/2307.03172" }
   - { title: "Anthropic, Prompt caching", url: "https://docs.claude.com/en/docs/build-with-claude/prompt-caching" }
+quiz:
+  - q: "'Lost in the middle' found that models\u2026"
+    a: ["Use information at the start and end of long contexts better than the middle", "Cannot read long texts at all", "Prefer short prompts always", "Only read the middle"]
+    c: 0
+    why: "Position in the window matters."
+  - q: "Prompt caching works best when\u2026"
+    a: ["The stable part (system, tools) comes first and stays the same", "Every request is different", "Tools change each turn", "History comes first"]
+    c: 0
+    why: "The cache matches a stable prefix."
+  - q: "Compaction means\u2026"
+    a: ["Deleting the system prompt", "Summarising old history to save context", "Zipping files", "Using fewer GPUs"]
+    c: 1
+    why: "Agents can run longer than one window."
 updated: "2026-12-01"
 ---
 ## Story

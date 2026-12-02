@@ -14,6 +14,19 @@ sources:
   - { title: "Cloudflare, Agents SDK adds MCP Specification 2026-07-28 support", url: "https://developers.cloudflare.com/changelog/post/2026-07-27-agents-sdk-v0.20.0-mcp-sdk-v2/" }
   - { title: "Google, A2UI 1.0", url: "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/" }
   - { title: "Ona, Self-Driving Codebases (2026)", url: "https://ona.com/files/background_agents_white_paper.pdf" }
+quiz:
+  - q: "Who updates square 35?"
+    a: ["A scheduled research agent, with a human approving the PR", "Nobody", "Readers anonymously", "It never changes"]
+    c: 0
+    why: "The course maintains itself with the techniques it teaches."
+  - q: "Which is a strong 2026 signal on this board?"
+    a: ["Verification became the bottleneck", "Agents got shorter tasks", "Protocols fragmented further", "Chatbots disappeared"]
+    c: 0
+    why: "Generation is fast; checking is the work."
+  - q: "What should you do after square 35?"
+    a: ["Throw the dice again or follow a thread", "Uninstall", "Start a new course only", "Nothing"]
+    c: 0
+    why: "The second walk teaches more."
 updated: "2026-12-01"
 ---
 ## Story

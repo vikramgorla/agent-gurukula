@@ -32,7 +32,7 @@ function ladder(a: number, b: number): string {
     const t = i / count, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
     rungs += `M${(x - nx).toFixed(1)} ${(y - ny).toFixed(1)}L${(x + nx).toFixed(1)} ${(y + ny).toFixed(1)}`;
   }
-  return `<g stroke="#7A4E1E" stroke-linecap="round" fill="none">
+  return `<g stroke="#7A4E1E" stroke-linecap="round" fill="none" data-ladder="${a}" data-to="${b}">
 <path d="M${(x1 - nx).toFixed(1)} ${(y1 - ny).toFixed(1)}L${(x2 - nx).toFixed(1)} ${(y2 - ny).toFixed(1)}M${(x1 + nx).toFixed(1)} ${(y1 + ny).toFixed(1)}L${(x2 + nx).toFixed(1)} ${(y2 + ny).toFixed(1)}" stroke-width="5"/>
 <path d="${rungs}" stroke-width="4"/></g>`;
 }
@@ -48,7 +48,7 @@ function snake(from: number, to: number, i: number): string {
   const col = SNAKE_COLORS[i % SNAKE_COLORS.length]!;
   const ang = (Math.atan2(c1y - p.cy, c1x - p.cx) * 180) / Math.PI;
   return `<g stroke-linecap="round" fill="none">
-<path d="${d}" stroke="#1E1A17" stroke-width="17"/><path d="${d}" stroke="${col}" stroke-width="12"/>
+<path d="${d}" stroke="#1E1A17" stroke-width="17" data-snake="${from}" data-to="${to}"/><path d="${d}" stroke="${col}" stroke-width="12"/>
 <path d="${d}" stroke="#E6B422" stroke-width="3" stroke-dasharray="4 9"/></g>
 <g transform="translate(${p.cx} ${p.cy}) rotate(${ang.toFixed(0)})"><ellipse rx="16" ry="11" fill="${col}" stroke="#1E1A17" stroke-width="2.5"/>
 <circle cx="5" cy="-4" r="2.4" fill="#F1E8D2"/><path d="M-15 0l-9 -3M-15 0l-9 3" stroke="#C8372D" stroke-width="2"/></g>`;
@@ -76,7 +76,7 @@ export function boardHtml(lessons: Lesson[], selected: number): string {
     .join("");
   const bgs = gridOrder().map((n) => `<span class="bg p${byN.get(n)!.part}${n === selected ? " sel" : ""}" data-n="${n}"></span>`).join("");
   // Three layers like a painted board: coloured squares, then snakes and ladders, then the lettering on top.
-  return `<div class="board-frame"><div><div class="board" id="board"><div class="board-grid board-bg" aria-hidden="true">${bgs}</div>${boardSvg(lessons)}<div class="board-grid board-text">${cells}</div></div></div></div>`;
+  return `<div class="board-frame"><div><div class="board" id="board"><div class="board-grid board-bg" aria-hidden="true">${bgs}</div>${boardSvg(lessons)}<div class="board-grid board-text">${cells}</div>${DIYA}</div></div></div>`;
 }
 
 export function miniBoard(lessons: Lesson[], current: number): string {
@@ -121,3 +121,10 @@ export const SCENE = `<svg class="scene" viewBox="0 0 358 96" role="img" aria-la
 <path d="M0 92 Q90 88 179 92 T358 91" fill="none" stroke="#7A4E1E" stroke-width="1.5"/>
 <path d="M120 92 l-2 -5 M124 92 l1 -5 M230 92 l-2 -5 M234 92 l1 -5 M336 92 l-2 -5 M340 92 l1 -5" stroke="#3E7D4F" stroke-width="1.2"/>
 </g></svg>`;
+
+/** The player's piece: a clay diya with a flickering flame. */
+export const DIYA = `<div class="diya" id="diya" aria-hidden="true" hidden><svg viewBox="0 0 60 60"><ellipse cx="30" cy="52" rx="16" ry="3.5" fill="#1E1A17" opacity=".35"/>
+<path class="flame" d="M30 8 C35 18 37 24 30 31 C23 24 25 18 30 8Z" fill="#E6B422" stroke="#C8372D" stroke-width="1.6"/>
+<path d="M30 17 C32 22 32 25 30 28 C28 25 28 22 30 17Z" fill="#F1E8D2"/>
+<path d="M8 34 Q30 30 52 34 Q49 49 30 50 Q11 49 8 34Z" fill="#B5542C" stroke="#2A201A" stroke-width="2"/>
+<path d="M12 37 Q30 40 48 37" stroke="#E6B422" stroke-width="2" fill="none"/><path d="M18 43 h4 M28 44 h4 M38 43 h4" stroke="#2A201A" stroke-width="1.6"/></svg></div>`;

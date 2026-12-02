@@ -22,6 +22,19 @@ sources:
   - { title: "MCP blog, MCP Apps (26 January 2026)", url: "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/" }
   - { title: "Google, Introducing A2UI", url: "https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/" }
   - { title: "Google, A2UI 1.0", url: "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/" }
+quiz:
+  - q: "MCP Apps renders a tool's UI\u2026"
+    a: ["In a sandboxed iframe from a ui:// resource", "By sending screenshots", "As a PDF", "Only in VS Code"]
+    c: 0
+    why: "HTML served as text/html;profile=mcp-app."
+  - q: "A2UI differs from MCP Apps because\u2026"
+    a: ["The agent sends a JSON description and the app draws native components", "It uses video", "It needs no client", "It only works offline"]
+    c: 0
+    why: "No agent code runs in your app."
+  - q: "MCP Apps became the first official MCP extension on\u2026"
+    a: ["26 January 2026", "1 April 2024", "30 November 2022", "June 2017"]
+    c: 0
+    why: "Built from MCP-UI and the OpenAI Apps SDK."
 updated: "2026-12-01"
 ---
 ## Story

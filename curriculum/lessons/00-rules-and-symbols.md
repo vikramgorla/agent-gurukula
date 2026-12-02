@@ -13,6 +13,19 @@ visual: eliza
 sources:
   - { title: "McCarthy et al., A Proposal for the Dartmouth Summer Research Project on AI (1955)", url: "http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf" }
   - { title: "Weizenbaum, ELIZA (Communications of the ACM, 1966)", url: "https://dl.acm.org/doi/10.1145/365153.365168" }
+quiz:
+  - q: "What did ELIZA's DOCTOR script actually do?"
+    a: ["Matched patterns and filled templates", "Understood emotions with a neural network", "Searched a medical database", "Learned from each conversation"]
+    c: 0
+    why: "It matched phrases like 'I feel X' and echoed them back. No understanding, yet people confided in it."
+  - q: "Why did expert systems struggle?"
+    a: ["Computers were too fast", "Rules were brittle and costly to maintain", "They needed GPUs", "They could only speak French"]
+    c: 1
+    why: "Rules cover only what their authors foresaw, and maintaining thousands of them was expensive."
+  - q: "The 1955 Dartmouth proposal is famous for\u2026"
+    a: ["Inventing the transistor", "Coining the term 'artificial intelligence'", "Building the first chatbot", "Training the first neural network"]
+    c: 1
+    why: "McCarthy, Minsky, Rochester and Shannon named the field in that proposal."
 updated: "2026-12-01"
 ---
 ## Story

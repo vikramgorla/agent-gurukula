@@ -22,6 +22,19 @@ sources:
   - { title: "Anthropic, How we built our multi-agent research system", url: "https://www.anthropic.com/engineering/multi-agent-research-system" }
   - { title: "Miro, human-to-human, human-to-agent and agent-to-agent work (2026)", url: "https://miro.com/newsroom/miro-takes-aim-at-the-gap-between-ai-potential-and-organizational-reality" }
   - { title: "GitHub, How canvases make agentic workflows visible and steerable", url: "https://github.blog/ai-and-ml/github-copilot/how-canvases-make-agentic-workflows-visible-steerable-and-cost-efficient/" }
+quiz:
+  - q: "Why should the reviewer agent be different from the builder?"
+    a: ["Separate instructions and no stake in the code catch more problems", "It is cheaper", "It types faster", "No reason"]
+    c: 0
+    why: "The author should not grade their own work."
+  - q: "Good hand-offs between agents are\u2026"
+    a: ["Written specs, checklists and diffs", "Long chat transcripts", "Screenshots", "Voice notes"]
+    c: 0
+    why: "Documents beat transcripts."
+  - q: "Where should the human manager approve?"
+    a: ["The plan and the outcome", "Every single token", "Never", "Only the font"]
+    c: 0
+    why: "Two deliberate approval points."
 updated: "2026-12-01"
 ---
 ## Story

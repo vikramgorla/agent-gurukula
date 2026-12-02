@@ -22,6 +22,19 @@ sources:
   - { title: "Anthropic, Prompt engineering overview", url: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" }
   - { title: "Wei et al., Chain-of-Thought Prompting Elicits Reasoning (2022)", url: "https://arxiv.org/abs/2201.11903" }
   - { title: "Kojima et al., Large Language Models are Zero-Shot Reasoners (2022)", url: "https://arxiv.org/abs/2205.11916" }
+quiz:
+  - q: "Few-shot prompting means\u2026"
+    a: ["Asking several models", "Including worked examples in the prompt", "Limiting the answer length", "Training on few GPUs"]
+    c: 1
+    why: "The model copies the pattern from your examples."
+  - q: "Why wrap a document in tags like <contract>\u2026</contract>?"
+    a: ["It looks nicer", "It separates data from instructions", "It makes the model faster", "Tags are required by the API"]
+    c: 1
+    why: "Clear separation helps the model, and helps against prompt injection."
+  - q: "'Let's think step by step' is an example of\u2026"
+    a: ["Chain-of-thought prompting", "Fine-tuning", "Quantization", "Tool calling"]
+    c: 0
+    why: "Giving room to reason improves hard tasks."
 updated: "2026-12-01"
 ---
 ## Story

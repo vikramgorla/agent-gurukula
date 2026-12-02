@@ -22,6 +22,19 @@ sources:
   - { title: "Anthropic, How we built our multi-agent research system (2025)", url: "https://www.anthropic.com/engineering/multi-agent-research-system" }
   - { title: "A2A protocol", url: "https://a2a-protocol.org" }
   - { title: "InfoWorld, Getting started with AG-UI (on the protocol stack, incl. A2A)", url: "https://www.infoworld.com/article/4248550/getting-started-with-ag-ui-the-agent-user-interaction-protocol.html" }
+quiz:
+  - q: "In the orchestrator-worker pattern, sub-agents\u2026"
+    a: ["Share one giant context", "Work with their own clean context and return condensed findings", "Never return results", "Replace the user"]
+    c: 1
+    why: "Context isolation is the point."
+  - q: "An A2A Agent Card describes\u2026"
+    a: ["An agent's skills and endpoint for discovery", "A credit card", "A GPU", "A prompt template"]
+    c: 0
+    why: "Served at /.well-known/agent-card.json."
+  - q: "The main cost of multi-agent systems is\u2026"
+    a: ["Many more tokens", "Fewer answers", "No parallelism", "They cannot use tools"]
+    c: 0
+    why: "Use them when the task is worth it."
 updated: "2026-12-01"
 ---
 ## Story
