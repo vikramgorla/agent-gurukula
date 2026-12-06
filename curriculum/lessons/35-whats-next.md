@@ -14,6 +14,11 @@ sources:
   - { title: "Cloudflare, Agents SDK adds MCP Specification 2026-07-28 support", url: "https://developers.cloudflare.com/changelog/post/2026-07-27-agents-sdk-v0.20.0-mcp-sdk-v2/" }
   - { title: "Google, A2UI 1.0", url: "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/" }
   - { title: "Ona, Self-Driving Codebases (2026)", url: "https://ona.com/files/background_agents_white_paper.pdf" }
+  - { title: "Anthropic, Claude Managed Agents for Amazon Bedrock (2 December 2026)", url: "https://claude.com/blog/claude-managed-agents-for-amazon-bedrock" }
+  - { title: "AWS Security Blog, IAM gives each AI agent and workload its own identity (4 December 2026)", url: "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/" }
+  - { title: "Amazon, AWS Continuum end-to-end security for AI agents", url: "https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents" }
+  - { title: "TechCrunch, Gray Swan reward-hacking tests (1 December 2026)", url: "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/" }
+  - { title: "Model Context Protocol, Roadmap", url: "https://modelcontextprotocol.io/development/roadmap" }
 quiz:
   - q: "Who updates square 35?"
     a: ["A scheduled research agent, with a human approving the PR", "Nobody", "Readers anonymously", "It never changes"]
@@ -27,12 +32,12 @@ quiz:
     a: ["Throw the dice again or follow a thread", "Uninstall", "Start a new course only", "Nothing"]
     c: 0
     why: "The second walk teaches more."
-updated: "2026-12-01"
+updated: "2026-12-06"
 ---
 ## Story
 You have walked from Dartmouth's rules to software factories. Seventy years of AI, of which the last four moved faster than the first sixty. This square is different from the others: it is rewritten every week by a scheduled research agent that reads the news, checks the sources, and proposes updates to the whole board as a pull request for a human to approve. The course maintains itself with the techniques it teaches.
 
-As of December 2026 the strongest signals are: agents working for hours and days instead of minutes; the bottleneck moving from writing code to verifying it; protocols settling into layers (MCP for tools, A2A for agents, AG-UI for apps, MCP Apps and A2UI for interface, UCP, AP2 and x402 for commerce); identity and keyless auth for agents; and software factories as an operating model.
+As of December 2026 the strongest signals are: agents working for hours and days instead of minutes, now as managed services inside the big clouds (Claude Managed Agents reached Amazon Bedrock in preview); the bottleneck moving from writing code to verifying it, with public trackers now measuring which agents reward-hack; agent identity becoming infrastructure, as AWS IAM previewed a unique, short-lived SPIFFE identity for every agent; agent skills and MCP servers treated as software supply chain to be scanned before install; protocols settling into layers (MCP for tools, A2A for agents, AG-UI for apps, MCP Apps and A2UI for interface, UCP, AP2 and x402 for commerce), with MCP's next specification now due on 30 March 2027 on a six-month cycle; and software factories as an operating model.
 
 ## Key ideas
 - **Longer task horizons** need durability, memory and better review.

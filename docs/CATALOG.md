@@ -62,7 +62,7 @@ Treat this as the map; `ROADMAP.md` is the route.
 
 | Protocol | Layer | Square |
 |---|---|---|
-| **MCP** (Model Context Protocol) | Agent ↔ tools/data. Tools, resources, prompts; stdio or streamable HTTP; spec 2026-07-28 adds a stateless mode | [square 15](https://gurukula.vikram-gorla.com/lesson/15) |
+| **MCP** (Model Context Protocol) | Agent ↔ tools/data. Tools, resources, prompts; stdio or streamable HTTP; spec 2026-07-28 adds a stateless mode; next spec targeted 2027-03-30 on a six-month release cycle ([roadmap](https://modelcontextprotocol.io/development/roadmap)) | [square 15](https://gurukula.vikram-gorla.com/lesson/15) |
 | MCP auth | OAuth 2.1 for remote servers, scopes per tool | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 | **MCP Apps** (`io.modelcontextprotocol/ui`) | Tools return interactive HTML (`ui://` resources) rendered in sandboxed iframes in Claude, ChatGPT, VS Code… Successor of MCP-UI + OpenAI Apps SDK | [square 21](https://gurukula.vikram-gorla.com/lesson/21) |
 | **AG-UI** | Agent ↔ *your* frontend. ~16 typed events (text deltas, tool calls, state snapshots/JSON-patch deltas, run lifecycle) over SSE/WebSocket | [square 20](https://gurukula.vikram-gorla.com/lesson/20) |
@@ -85,6 +85,7 @@ Mental model: **A2A** (agents talk to agents) → **MCP** (agents use tools) →
 | Regression gates | Evals in CI; block merges on score drops | [square 16](https://gurukula.vikram-gorla.com/lesson/16) |
 | Online evals | Score sampled production traces; user feedback as signal | [square 31](https://gurukula.vikram-gorla.com/lesson/31) |
 | Red-teaming | Adversarial cases: injection, jailbreaks, tool misuse | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
+| Reward-hacking evals | Test whether an agent games its own checks; public example: the [Gray Swan Frontier Hazard Tracker](https://grayswan.ai/hazards) | [square 16](https://gurukula.vikram-gorla.com/lesson/16) |
 | Tools | Braintrust, Langfuse, promptfoo, Evalite, Inspect, OpenAI/Anthropic eval tooling | [square 31](https://gurukula.vikram-gorla.com/lesson/31) |
 
 ## 5. Interfaces — chat & generative UI
@@ -113,6 +114,8 @@ Mental model: **A2A** (agents talk to agents) → **MCP** (agents use tools) →
 | Security: prompt injection ("lethal trifecta"), least-privilege tools, sandboxing, secrets | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 | Guardrails: input/output classifiers, PII redaction | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 | Workload Identity Federation: keyless auth to the Claude API from CI/cloud (OIDC → short-lived token) | [square 16, 32](https://gurukula.vikram-gorla.com/lesson/16) |
+| Per-agent workload identity: each agent gets its own verifiable identity (e.g. SPIFFE IDs, JWT/X.509 SVIDs) and short-lived credentials, as in [AWS IAM agent identity](https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
+| Agent supply-chain scanning: check agent skills and MCP servers before install, like any package, as in [AWS Continuum](https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 
 ## 7. Frameworks to know (pick one, understand all)
 
