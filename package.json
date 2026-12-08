@@ -16,7 +16,7 @@
     "curriculum": "tsx scripts/build-curriculum.ts"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261129.1",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "@types/node": "^22",
     "axe-core": "^4.14.1",
     "marked": "^18.4.0",
