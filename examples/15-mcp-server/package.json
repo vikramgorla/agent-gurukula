@@ -7,7 +7,7 @@
     "inspect": "npx @modelcontextprotocol/inspector"
   },
   "dependencies": {
-    "agents": "^0.34.1",
+    "agents": "^0.35.0",
     "@modelcontextprotocol/server": "^2.4.0",
     "zod": "^4.6.7"
   },
