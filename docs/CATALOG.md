@@ -48,6 +48,7 @@ Treat this as the map; `ROADMAP.md` is the route.
 | Stop conditions | max steps, max tokens, budget, "done" tool | [square 14](https://gurukula.vikram-gorla.com/lesson/14) |
 | Error-as-observation | Tool errors and schema errors go back to the model, never crash the loop | [square 14](https://gurukula.vikram-gorla.com/lesson/14) |
 | Human-in-the-loop (HITL) | Approval gates on side-effecting tools (`needsApproval`) | [square 14](https://gurukula.vikram-gorla.com/lesson/14) |
+| Mid-run steering | Inject a user message at the next step boundary without interrupting running tools, or queue a follow-up until the task ends, as in [AI SDK 7.1](https://vercel.com/blog/ai-sdk-7-1) | [square 14](https://gurukula.vikram-gorla.com/lesson/14) |
 | Elicitation | Tool asks the *user* for missing input mid-call (MCP `inputRequired`) | [square 21](https://gurukula.vikram-gorla.com/lesson/21) |
 | Context engineering | What goes into the window, in what order; system prompts, few-shot, examples | [square 18](https://gurukula.vikram-gorla.com/lesson/18) |
 | Compaction | Summarise / prune old turns and tool output to stay in budget | [square 18](https://gurukula.vikram-gorla.com/lesson/18) |
@@ -116,6 +117,7 @@ Mental model: **A2A** (agents talk to agents) → **MCP** (agents use tools) →
 | Workload Identity Federation: keyless auth to the Claude API from CI/cloud (OIDC → short-lived token) | [square 16, 32](https://gurukula.vikram-gorla.com/lesson/16) |
 | Per-agent workload identity: each agent gets its own verifiable identity (e.g. SPIFFE IDs, JWT/X.509 SVIDs) and short-lived credentials, as in [AWS IAM agent identity](https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 | Agent supply-chain scanning: check agent skills and MCP servers before install, like any package, as in [AWS Continuum](https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
+| Policy as constraints: business rules turned into constraints agents must follow, checked with automated reasoning, as in AWS Greenlight ([InfoQ](https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/)) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 
 ## 7. Frameworks to know (pick one, understand all)
 
