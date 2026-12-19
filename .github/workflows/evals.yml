@@ -26,7 +26,7 @@ jobs:
         run: echo "::notice::ANTHROPIC_FEDERATION_RULE_ID variable not set — skipping live evals."
       - uses: actions/checkout@v4
         if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
         with: { node-version: 22, cache: npm }
       - name: Fetch GitHub OIDC token for Anthropic
