@@ -24,7 +24,7 @@ jobs:
       - name: Skip if workload identity is not configured
         if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID == '' }}
         run: echo "::notice::ANTHROPIC_FEDERATION_RULE_ID variable not set — skipping live evals."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
       - uses: actions/setup-node@v4
         if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
