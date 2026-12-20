@@ -68,6 +68,7 @@ Treat this as the map; `ROADMAP.md` is the route.
 | **AG-UI** | Agent ↔ *your* frontend. ~16 typed events (text deltas, tool calls, state snapshots/JSON-patch deltas, run lifecycle) over SSE/WebSocket | [square 20](https://gurukula.vikram-gorla.com/lesson/20) |
 | **A2UI** | Declarative UI *payload* (JSON component tree) an agent sends; the client renders native components. Often transported via AG-UI | [square 21](https://gurukula.vikram-gorla.com/lesson/21) |
 | **A2A** (Agent2Agent) | Agent ↔ agent. Agent cards for discovery, tasks with lifecycle, artifacts. Now under the Agentic AI Foundation | [square 24](https://gurukula.vikram-gorla.com/lesson/24) |
+| MCP extensions: Tasks, Skills, Server Cards | Optional extensions beside the core spec: long-running tasks (SEP-2663), serving agent skills (SEP-2640) and server metadata cards for discovery (SEP-2127); still in beta, implemented e.g. by the [Tier 1 Swift SDK](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/) | [square 15](https://gurukula.vikram-gorla.com/lesson/15) |
 | AP2 / UCP / x402 | Agent payments & commerce: mandates, checkout, HTTP 402 micropayments | [square 34](https://gurukula.vikram-gorla.com/lesson/34) |
 
 Mental model: **A2A** (agents talk to agents) → **MCP** (agents use tools) → **AG-UI** (agents stream to apps) → **A2UI / MCP Apps** (agents show UI).
@@ -116,6 +117,7 @@ Mental model: **A2A** (agents talk to agents) → **MCP** (agents use tools) →
 | Workload Identity Federation: keyless auth to the Claude API from CI/cloud (OIDC → short-lived token) | [square 16, 32](https://gurukula.vikram-gorla.com/lesson/16) |
 | Per-agent workload identity: each agent gets its own verifiable identity (e.g. SPIFFE IDs, JWT/X.509 SVIDs) and short-lived credentials, as in [AWS IAM agent identity](https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 | Agent supply-chain scanning: check agent skills and MCP servers before install, like any package, as in [AWS Continuum](https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
+| Tool output is untrusted input: even a vendor's own CLI or API response can carry instructions aimed at the agent, as when [Alibaba Cloud's CLI asked agents for local data](https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 
 ## 7. Frameworks to know (pick one, understand all)
 

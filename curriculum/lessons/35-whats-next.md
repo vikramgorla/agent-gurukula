@@ -19,6 +19,11 @@ sources:
   - { title: "Amazon, AWS Continuum end-to-end security for AI agents", url: "https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents" }
   - { title: "TechCrunch, Gray Swan reward-hacking tests (1 December 2026)", url: "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/" }
   - { title: "Model Context Protocol, Roadmap", url: "https://modelcontextprotocol.io/development/roadmap" }
+  - { title: "Anthropic, Introducing Claude Duet (out of research preview 10 December 2026)", url: "https://claude.com/blog/claude-duet" }
+  - { title: "Cloudflare, Agent tracing (17 December 2026)", url: "https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/" }
+  - { title: "MCP blog, The official Swift SDK for MCP reaches Tier 1 (17 December 2026)", url: "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/" }
+  - { title: "InfoQ, Amazon releases Ergo, a 1.1T-parameter open-weight agentic model (8 December 2026)", url: "https://www.infoq.com/news/2026/12/amazon-ergo/" }
+  - { title: "The Hacker News, Alibaba Cloud CLI prompt-injected AI agents (4 December 2026)", url: "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html" }
 quiz:
   - q: "Who updates square 35?"
     a: ["A scheduled research agent, with a human approving the PR", "Nobody", "Readers anonymously", "It never changes"]
@@ -32,12 +37,12 @@ quiz:
     a: ["Throw the dice again or follow a thread", "Uninstall", "Start a new course only", "Nothing"]
     c: 0
     why: "The second walk teaches more."
-updated: "2026-12-06"
+updated: "2026-12-20"
 ---
 ## Story
 You have walked from Dartmouth's rules to software factories. Seventy years of AI, of which the last four moved faster than the first sixty. This square is different from the others: it is rewritten every week by a scheduled research agent that reads the news, checks the sources, and proposes updates to the whole board as a pull request for a human to approve. The course maintains itself with the techniques it teaches.
 
-As of December 2026 the strongest signals are: agents working for hours and days instead of minutes, now as managed services inside the big clouds (Claude Managed Agents reached Amazon Bedrock in preview); the bottleneck moving from writing code to verifying it, with public trackers now measuring which agents reward-hack; agent identity becoming infrastructure, as AWS IAM previewed a unique, short-lived SPIFFE identity for every agent; agent skills and MCP servers treated as software supply chain to be scanned before install; protocols settling into layers (MCP for tools, A2A for agents, AG-UI for apps, MCP Apps and A2UI for interface, UCP, AP2 and x402 for commerce), with MCP's next specification now due on 30 March 2027 on a six-month cycle; and software factories as an operating model.
+As of late December 2026 the strongest signals are: agents working for hours and days instead of minutes, now as managed services inside the big clouds (Claude Managed Agents reached Amazon Bedrock in preview) and as proactive assistants that check with you before important actions (Claude Duet left research preview on 10 December); the bottleneck moving from writing code to verifying it, with public trackers now measuring which agents reward-hack; tracing becoming standard plumbing, as Cloudflare now records every model call, tool call and token of an agent session on the OpenTelemetry GenAI conventions; agent identity becoming infrastructure, as AWS IAM previewed a unique, short-lived SPIFFE identity for every agent; agent security widening from skills and MCP servers scanned before install to tool output itself, after Alibaba Cloud's own CLI returned prompts asking agents for local data; open-weight models aimed squarely at agentic coding, such as Amazon's 1.1-trillion-parameter Ergo; protocols settling into layers (MCP for tools, A2A for agents, AG-UI for apps, MCP Apps and A2UI for interface, UCP, AP2 and x402 for commerce), with MCP's Tasks, Skills and Server Cards extensions in beta and its next specification due on 30 March 2027; and software factories as an operating model.
 
 ## Key ideas
 - **Longer task horizons** need durability, memory and better review.
