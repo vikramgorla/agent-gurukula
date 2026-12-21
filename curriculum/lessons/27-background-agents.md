@@ -21,6 +21,7 @@ visual:
 sources:
   - { title: "OpenHands, Background agents for coding tasks", url: "https://www.openhands.dev/blog/background-agents-for-coding-tasks" }
   - { title: "Ona, Self-Driving Codebases white paper (2026)", url: "https://ona.com/files/background_agents_white_paper.pdf" }
+  - { title: "Grok Build, Cursor is now Grok Build (30 November 2026)", url: "https://grok.com/news/cursor-is-now-grok-build" }
   - { title: "Anthropic, 2026 Agentic Coding Trends Report", url: "https://claude.com/resources/guides/2026-agentic-coding-trends-report" }
 quiz:
   - q: "A background agent's output is usually\u2026"
@@ -35,10 +36,10 @@ quiz:
     a: ["By events like issues, schedules or alerts", "Only by voice", "By rebooting", "Manually every minute"]
     c: 0
     why: "Nobody at the keyboard."
-updated: "2026-12-01"
+updated: "2026-12-21"
 ---
 ## Story
-A **background agent** runs a scoped task asynchronously in its own environment and returns a reviewable result, usually a pull request. Every major coding tool shipped one by 2026: GitHub's Copilot coding agent works from issues inside GitHub Actions, OpenAI's Codex runs cloud tasks in sandboxes, Cursor renamed its background agents Cloud Agents, and Claude Code runs headless in CI.
+A **background agent** runs a scoped task asynchronously in its own environment and returns a reviewable result, usually a pull request. Every major coding tool shipped one by 2026: GitHub's Copilot coding agent works from issues inside GitHub Actions, OpenAI's Codex runs cloud tasks in sandboxes, Cursor renamed its background agents Cloud Agents (Cursor itself became Grok Build on 30 November 2026; the cloud agents kept their name), and Claude Code runs headless in CI.
 
 The change is organisational more than technical. Ona's 2026 white paper reports that Stripe's internal Minions platform merges over 1,300 agent-generated pull requests a week. Anthropic's 2026 trends report describes task horizons stretching from minutes in early 2025 to agents working for days. The bottleneck moves from writing code to reviewing it, which is why good tests, small scoped tasks and clear review gates matter more than ever.
 
