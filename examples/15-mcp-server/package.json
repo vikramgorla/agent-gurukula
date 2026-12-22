@@ -7,8 +7,8 @@
     "inspect": "npx @modelcontextprotocol/inspector"
   },
   "dependencies": {
-    "agents": "^0.34.1",
-    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.37.1",
+    "@modelcontextprotocol/server": "^2.6.0",
     "zod": "^4.6.7"
   },
   "exports": {
