@@ -13,6 +13,19 @@ sources:
   - { title: "OpenAI, Learning to reason with LLMs (o1, September 2024)", url: "https://openai.com/index/learning-to-reason-with-llms/" }
   - { title: "DeepSeek-AI, DeepSeek-R1 (2025)", url: "https://arxiv.org/abs/2501.12948" }
   - { title: "Anthropic, Extended thinking", url: "https://docs.claude.com/en/docs/build-with-claude/extended-thinking" }
+quiz:
+  - q: "Reasoning models improve by\u2026"
+    a: ["Thinking longer at answer time", "Using smaller vocabularies", "Skipping the prompt", "Avoiding tools"]
+    c: 0
+    why: "Test-time compute became a second scaling axis."
+  - q: "Which tasks made reasoning trainable with RL?"
+    a: ["Ones with verifiable answers like maths and tests", "Poetry", "Small talk", "Image captions"]
+    c: 0
+    why: "Checkable rewards let reinforcement learning work."
+  - q: "A thinking budget trades\u2026"
+    a: ["Accuracy for nothing", "Latency and cost for quality", "Memory for colour", "Privacy for speed"]
+    c: 1
+    why: "Set it per task."
 updated: "2026-12-01"
 ---
 ## Story

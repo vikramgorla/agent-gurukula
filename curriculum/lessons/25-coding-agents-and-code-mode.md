@@ -21,6 +21,19 @@ sources:
   - { title: "Cloudflare, Code Mode: the better way to use MCP (2025)", url: "https://blog.cloudflare.com/code-mode/" }
   - { title: "Anthropic, Code execution with MCP (2025)", url: "https://www.anthropic.com/engineering/code-execution-with-mcp" }
   - { title: "Jimenez et al., SWE-bench (2023)", url: "https://arxiv.org/abs/2310.06770" }
+quiz:
+  - q: "Why are coding agents so effective?"
+    a: ["Tests give fast, honest feedback", "Code is short", "Computers like code", "They never make mistakes"]
+    c: 0
+    why: "Checkable work lets agents iterate."
+  - q: "Code mode means the model\u2026"
+    a: ["Writes a small program against a typed API instead of many tool calls", "Only writes Python", "Refuses tools", "Edits compilers"]
+    c: 0
+    why: "Intermediate data stays in the sandbox."
+  - q: "When models write and run code, you must use\u2026"
+    a: ["An isolated sandbox", "Your production server", "Root access", "No logging"]
+    c: 0
+    why: "Non-negotiable."
 updated: "2026-12-01"
 ---
 ## Story

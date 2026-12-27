@@ -13,6 +13,19 @@ sources:
   - { title: "MDN, Server-sent events", url: "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events" }
   - { title: "AI SDK documentation", url: "https://ai-sdk.dev/docs" }
   - { title: "Cloudflare Agents documentation", url: "https://developers.cloudflare.com/agents/" }
+quiz:
+  - q: "Streaming feels fast because of\u2026"
+    a: ["Total time", "Time to first token", "Larger fonts", "Bigger models"]
+    c: 1
+    why: "People feel the wait before the first word."
+  - q: "Server-sent events are\u2026"
+    a: ["A one-way stream from server to browser over HTTP", "A database", "A video codec", "An email format"]
+    c: 0
+    why: "The usual transport for model streams."
+  - q: "A good chat UI renders tool calls\u2026"
+    a: ["As raw JSON only", "As their own parts, like cards, distinct from text", "Not at all", "After the answer only"]
+    c: 1
+    why: "Typed message parts make agents legible."
 updated: "2026-12-01"
 ---
 ## Story

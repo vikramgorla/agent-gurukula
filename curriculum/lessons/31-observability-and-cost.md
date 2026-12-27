@@ -12,6 +12,19 @@ visual: observability
 sources:
   - { title: "OpenTelemetry, Semantic conventions for generative AI", url: "https://opentelemetry.io/docs/specs/semconv/gen-ai/" }
   - { title: "Cloudflare AI Gateway documentation", url: "https://developers.cloudflare.com/ai-gateway/" }
+quiz:
+  - q: "A trace span records\u2026"
+    a: ["One step's timing, inputs, outputs, tokens and cost", "Only errors", "The user's password", "Screen colours"]
+    c: 0
+    why: "Model calls and tool calls each get one."
+  - q: "OpenTelemetry's GenAI conventions give\u2026"
+    a: ["Standard attributes so traces look the same across tools", "Faster models", "Free GPUs", "A chat UI"]
+    c: 0
+    why: "Interoperable observability."
+  - q: "In the example trace, most time went to\u2026"
+    a: ["Waiting for human approval", "Tool calls", "DNS", "CSS"]
+    c: 0
+    why: "Not the model at all."
 updated: "2026-12-01"
 ---
 ## Story

@@ -22,6 +22,19 @@ sources:
   - { title: "Descope, Developer guide to agentic commerce protocols (ACP, UCP, AP2, x402, MPP)", url: "https://www.descope.com/blog/post/developer-guide-agentic-commerce" }
   - { title: "Shopify, Universal Commerce Protocol", url: "https://www.shopify.com/ucp" }
   - { title: "x402", url: "https://www.x402.org" }
+quiz:
+  - q: "An AP2 mandate is\u2026"
+    a: ["A signed record of what the user authorised", "A credit card number", "A shipping label", "A discount code"]
+    c: 0
+    why: "Proof of consent for agent payments."
+  - q: "x402 uses which HTTP status?"
+    a: ["402 Payment Required", "404 Not Found", "200 OK", "500 Server Error"]
+    c: 0
+    why: "Revived for machine-to-machine payments."
+  - q: "UCP was unveiled by Google and Shopify to cover\u2026"
+    a: ["The shopping journey from discovery to checkout and orders", "Only refunds", "Video streaming", "Email"]
+    c: 0
+    why: "Announced 11 January 2026."
 updated: "2026-12-01"
 ---
 ## Story

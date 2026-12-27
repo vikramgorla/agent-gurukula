@@ -35,7 +35,8 @@ export function compile(): { parts: typeof PARTS; lessons: Lesson[] } {
     const expect = `${String(meta.data.n).padStart(2, "0")}-${meta.data.slug}.md`;
     if (file !== expect) throw new Error(`${file}: should be named ${expect}`);
     const text = m[2]!.replace(/```[\s\S]*?```/g, "").replace(/[#*_`>\[\]]/g, "").replace(/\(https?:[^)]+\)/g, "").replace(/\n{2,}/g, "\n").trim();
-    return { ...meta.data, html, text };
+    const year = Number(meta.data.era.match(/\d{4}/)?.[0] ?? 2026);
+    return { ...meta.data, html, text, year };
   });
   return { parts: PARTS, lessons };
 }

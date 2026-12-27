@@ -21,6 +21,19 @@ sources:
   - { title: "Ouyang et al., Training language models to follow instructions with human feedback (InstructGPT, 2022)", url: "https://arxiv.org/abs/2203.02155" }
   - { title: "OpenAI, Introducing ChatGPT (30 November 2022)", url: "https://openai.com/index/chatgpt/" }
   - { title: "Bai et al., Constitutional AI (Anthropic, 2022)", url: "https://arxiv.org/abs/2212.08073" }
+quiz:
+  - q: "RLHF trains a model using\u2026"
+    a: ["Human rankings of its answers", "Only Wikipedia", "Random rewards", "Compiler errors"]
+    c: 0
+    why: "People compare answers; the model is rewarded for preferred ones."
+  - q: "Why must a chat app resend the whole conversation each turn?"
+    a: ["To save money", "The model is stateless", "It is required by law", "To make answers longer"]
+    c: 1
+    why: "The model only sees what you send in that request."
+  - q: "ChatGPT was released as a research preview on\u2026"
+    a: ["30 November 2022", "1 January 2020", "14 March 2023", "June 2017"]
+    c: 0
+    why: "It changed what people expected from computers within weeks."
 updated: "2026-12-01"
 ---
 ## Story

@@ -22,6 +22,19 @@ visual:
 sources:
   - { title: "AG-UI protocol on GitHub", url: "https://github.com/ag-ui-protocol/ag-ui" }
   - { title: "InfoWorld, Getting started with AG-UI", url: "https://www.infoworld.com/article/4248550/getting-started-with-ag-ui-the-agent-user-interaction-protocol.html" }
+quiz:
+  - q: "AG-UI standardises communication between\u2026"
+    a: ["Agents and tools", "An agent backend and the user-facing app", "Two databases", "GPUs"]
+    c: 1
+    why: "MCP is tools, A2A is agents, AG-UI is the app."
+  - q: "STATE_DELTA events carry changes as\u2026"
+    a: ["Screenshots", "JSON Patch", "CSV", "Audio"]
+    c: 1
+    why: "Small patches keep agent and UI in sync."
+  - q: "Frontend tools let the agent\u2026"
+    a: ["Run functions inside the user's app", "Train itself", "Skip approvals", "Read your email"]
+    c: 0
+    why: "The agent can act in the UI."
 updated: "2026-12-01"
 ---
 ## Story

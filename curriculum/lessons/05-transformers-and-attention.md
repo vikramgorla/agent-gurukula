@@ -13,6 +13,19 @@ visual: attention
 sources:
   - { title: "Vaswani et al., Attention Is All You Need (2017)", url: "https://arxiv.org/abs/1706.03762" }
   - { title: "Jay Alammar, The Illustrated Transformer", url: "https://jalammar.github.io/illustrated-transformer/" }
+quiz:
+  - q: "In self-attention, each token\u2026"
+    a: ["Only looks at the next token", "Weighs every other token to build its meaning", "Is processed one at a time", "Ignores word order completely"]
+    c: 1
+    why: "Queries meet keys; the scores mix the values."
+  - q: "Why did transformers train faster than RNNs?"
+    a: ["Fewer parameters", "All tokens are processed in parallel", "They skip training", "They use rules"]
+    c: 1
+    why: "No step-by-step recurrence, so GPUs stay busy."
+  - q: "The 2017 paper that introduced the transformer was called\u2026"
+    a: ["Deep Residual Learning", "Attention Is All You Need", "ImageNet Classification", "Language Models are Few-Shot Learners"]
+    c: 1
+    why: "Eight Google researchers, June 2017."
 updated: "2026-12-01"
 ---
 ## Story

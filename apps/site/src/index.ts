@@ -5,6 +5,7 @@ import { mcpHandler } from "@gurukula/15-mcp-server/worker";
 import curriculum from "../../../curriculum/curriculum.json";
 import type { Lesson } from "../../../curriculum/schema";
 import { homePage, lessonPage, llmsTxt } from "./render/pages";
+import { guruStream, type GuruMsg } from "./guru";
 
 /**
  * Agent Gurukula site. Static files (styles, visuals) come from ./public via the
@@ -58,9 +59,14 @@ export default {
     if (path.startsWith("/api/") && req.method === "POST") {
       if (!env.ANTHROPIC_API_KEY) return json({ error: "The live demo is not configured yet (ANTHROPIC_API_KEY secret missing)." }, 503);
       const ip = req.headers.get("cf-connecting-ip") ?? "local";
-      if (env.LIMITER && !(await env.LIMITER.limit({ key: ip })).success) return json({ error: "Slow down: 10 requests per minute." }, 429);
+      if (env.LIMITER && !(await env.LIMITER.limit({ key: ip })).success) return json({ error: "Slow down: 20 requests per minute." }, 429);
       const model = anthropic({ apiKey: env.ANTHROPIC_API_KEY, model: env.MODEL, baseUrl: env.ANTHROPIC_BASE_URL });
-      const body = (await req.json().catch(() => ({}))) as { message?: string; prompt?: string };
+      const body = (await req.json().catch(() => ({}))) as { message?: string; prompt?: string; n?: number; messages?: GuruMsg[] };
+      if (path === "/api/guru") {
+        const l = lessons.find((x) => x.n === Number(body.n));
+        if (!l || !Array.isArray(body.messages)) return json({ error: "Tell me which square and what you want to ask." }, 400);
+        return guruStream(env.ANTHROPIC_API_KEY, env.MODEL, l, lessons, body.messages, env.ANTHROPIC_BASE_URL);
+      }
       try {
         if (path === "/api/extract") return json(await extractEvent(model, (body.message ?? "").slice(0, 1000)));
         if (path === "/api/plan") {

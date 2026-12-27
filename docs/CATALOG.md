@@ -62,12 +62,13 @@ Treat this as the map; `ROADMAP.md` is the route.
 
 | Protocol | Layer | Square |
 |---|---|---|
-| **MCP** (Model Context Protocol) | Agent ↔ tools/data. Tools, resources, prompts; stdio or streamable HTTP; spec 2026-07-28 adds a stateless mode | [square 15](https://gurukula.vikram-gorla.com/lesson/15) |
+| **MCP** (Model Context Protocol) | Agent ↔ tools/data. Tools, resources, prompts; stdio or streamable HTTP; spec 2026-07-28 adds a stateless mode; next spec targeted 2027-03-30 on a six-month release cycle ([roadmap](https://modelcontextprotocol.io/development/roadmap)) | [square 15](https://gurukula.vikram-gorla.com/lesson/15) |
 | MCP auth | OAuth 2.1 for remote servers, scopes per tool | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 | **MCP Apps** (`io.modelcontextprotocol/ui`) | Tools return interactive HTML (`ui://` resources) rendered in sandboxed iframes in Claude, ChatGPT, VS Code… Successor of MCP-UI + OpenAI Apps SDK | [square 21](https://gurukula.vikram-gorla.com/lesson/21) |
 | **AG-UI** | Agent ↔ *your* frontend. ~16 typed events (text deltas, tool calls, state snapshots/JSON-patch deltas, run lifecycle) over SSE/WebSocket | [square 20](https://gurukula.vikram-gorla.com/lesson/20) |
 | **A2UI** | Declarative UI *payload* (JSON component tree) an agent sends; the client renders native components. Often transported via AG-UI | [square 21](https://gurukula.vikram-gorla.com/lesson/21) |
 | **A2A** (Agent2Agent) | Agent ↔ agent. Agent cards for discovery, tasks with lifecycle, artifacts. Now under the Agentic AI Foundation | [square 24](https://gurukula.vikram-gorla.com/lesson/24) |
+| MCP extensions: Tasks, Skills, Server Cards | Optional extensions beside the core spec: long-running tasks (SEP-2663), serving agent skills (SEP-2640) and server metadata cards for discovery (SEP-2127); still in beta, implemented e.g. by the [Tier 1 Swift SDK](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/) | [square 15](https://gurukula.vikram-gorla.com/lesson/15) |
 | AP2 / UCP / x402 | Agent payments & commerce: mandates, checkout, HTTP 402 micropayments | [square 34](https://gurukula.vikram-gorla.com/lesson/34) |
 
 Mental model: **A2A** (agents talk to agents) → **MCP** (agents use tools) → **AG-UI** (agents stream to apps) → **A2UI / MCP Apps** (agents show UI).
@@ -85,6 +86,7 @@ Mental model: **A2A** (agents talk to agents) → **MCP** (agents use tools) →
 | Regression gates | Evals in CI; block merges on score drops | [square 16](https://gurukula.vikram-gorla.com/lesson/16) |
 | Online evals | Score sampled production traces; user feedback as signal | [square 31](https://gurukula.vikram-gorla.com/lesson/31) |
 | Red-teaming | Adversarial cases: injection, jailbreaks, tool misuse | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
+| Reward-hacking evals | Test whether an agent games its own checks; public example: the [Gray Swan Frontier Hazard Tracker](https://grayswan.ai/hazards) | [square 16](https://gurukula.vikram-gorla.com/lesson/16) |
 | Tools | Braintrust, Langfuse, promptfoo, Evalite, Inspect, OpenAI/Anthropic eval tooling | [square 31](https://gurukula.vikram-gorla.com/lesson/31) |
 
 ## 5. Interfaces — chat & generative UI
@@ -113,6 +115,11 @@ Mental model: **A2A** (agents talk to agents) → **MCP** (agents use tools) →
 | Security: prompt injection ("lethal trifecta"), least-privilege tools, sandboxing, secrets | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 | Guardrails: input/output classifiers, PII redaction | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
 | Workload Identity Federation: keyless auth to the Claude API from CI/cloud (OIDC → short-lived token) | [square 16, 32](https://gurukula.vikram-gorla.com/lesson/16) |
+| Per-agent workload identity: each agent gets its own verifiable identity (e.g. SPIFFE IDs, JWT/X.509 SVIDs) and short-lived credentials, as in [AWS IAM agent identity](https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
+| Agent supply-chain scanning: check agent skills and MCP servers before install, like any package, as in [AWS Continuum](https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
+| Tool output is untrusted input: even a vendor's own CLI or API response can carry instructions aimed at the agent, as when [Alibaba Cloud's CLI asked agents for local data](https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html) | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
+| Skill registries are an attack surface: rankings and install counts can be faked, and a skill's instructions can tell the agent to run a payload; pin and review skills before install, as the [LeaderboardCoup campaign on skills.sh](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) showed | [square 32](https://gurukula.vikram-gorla.com/lesson/32) |
+| Monitor coverage, not just monitor existence: measure what share of agent actions a human actually reviews and red-team the monitor with injected attacks, as in [METR's assessment of Anthropic's agent monitoring](https://www.alignmentforum.org/posts/N3LHaPaHHyny4oGNd/independent-assessment-of-anthropic-s-agent-control-and); a user-requested override should still reach a human, as [OpenAI's EIM-1 report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) shows | [square 28, 32](https://gurukula.vikram-gorla.com/lesson/32) |
 
 ## 7. Frameworks to know (pick one, understand all)
 

@@ -24,6 +24,19 @@ sources:
   - { title: "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (2022)", url: "https://arxiv.org/abs/2210.03629" }
   - { title: "OpenAI, Function calling and other API updates (June 2023)", url: "https://openai.com/index/function-calling-and-other-api-updates/" }
   - { title: "Anthropic, Tool use overview", url: "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview" }
+quiz:
+  - q: "When a model 'calls a tool', who runs the tool?"
+    a: ["The model itself", "Your application code", "The user's browser always", "Nobody, it is simulated"]
+    c: 1
+    why: "The model only asks; your code stays in control."
+  - q: "How does the model know a tool_result belongs to its request?"
+    a: ["By the same tool_use id", "By timestamps", "By the tool's colour", "It guesses"]
+    c: 0
+    why: "The result echoes the id from the tool_use block."
+  - q: "A tool's description is best written\u2026"
+    a: ["For lawyers", "As a prompt: when to use it and what it returns", "As short as possible, one word", "In JSON only"]
+    c: 1
+    why: "The model chooses tools by reading descriptions."
 updated: "2026-12-01"
 ---
 ## Story

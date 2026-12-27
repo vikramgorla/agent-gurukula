@@ -24,6 +24,19 @@ sources:
   - { title: "Cloudflare, The next generation of MCP", url: "https://blog.cloudflare.com/mcp-v2/" }
 example: "examples/15-mcp-server"
 live: "/mcp"
+quiz:
+  - q: "MCP's three primitives are\u2026"
+    a: ["Tools, resources, prompts", "Models, GPUs, tokens", "Users, roles, passwords", "Agents, cards, tasks"]
+    c: 0
+    why: "Model-controlled, app-controlled and user-controlled."
+  - q: "Why does MCP matter?"
+    a: ["It makes models bigger", "One server works with every MCP host instead of M×N integrations", "It replaces HTTP", "It trains models"]
+    c: 1
+    why: "Write a tool once, use it everywhere."
+  - q: "Remote MCP servers usually talk over\u2026"
+    a: ["Streamable HTTP", "FTP", "Bluetooth", "Email"]
+    c: 0
+    why: "Local servers use stdio."
 updated: "2026-12-01"
 ---
 ## Story

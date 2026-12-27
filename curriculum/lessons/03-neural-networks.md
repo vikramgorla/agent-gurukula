@@ -12,6 +12,19 @@ visual: neuron
 sources:
   - { title: "Rumelhart, Hinton & Williams, Learning representations by back-propagating errors (Nature, 1986)", url: "https://doi.org/10.1038/323533a0" }
   - { title: "Krizhevsky, Sutskever & Hinton, ImageNet Classification with Deep CNNs (2012)", url: "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" }
+quiz:
+  - q: "Why did a single perceptron fail on XOR?"
+    a: ["XOR needs a curved or layered boundary", "XOR has too much data", "Perceptrons cannot add", "XOR is not a function"]
+    c: 0
+    why: "One neuron draws one straight line; XOR's corners cannot be split by a line."
+  - q: "Backpropagation is essentially\u2026"
+    a: ["Random search", "The chain rule applied layer by layer", "A database index", "A sorting algorithm"]
+    c: 1
+    why: "Errors flow backwards to tell each weight how to change."
+  - q: "What made AlexNet's 2012 win possible?"
+    a: ["Hand-written rules", "Large labelled data plus GPU training", "Quantum computers", "Fuzzy logic"]
+    c: 1
+    why: "ImageNet's data and two gaming GPUs turned an old idea into a revolution."
 updated: "2026-12-01"
 ---
 ## Story

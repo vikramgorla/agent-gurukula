@@ -14,6 +14,19 @@ sources:
   - { title: "Simon Willison, The lethal trifecta for AI agents (2025)", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" }
   - { title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/" }
   - { title: "Claude Platform, Workload Identity Federation", url: "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation" }
+quiz:
+  - q: "The lethal trifecta is\u2026"
+    a: ["Private data, untrusted content and an outbound channel", "Three GPUs", "Three models voting", "CPU, RAM, disk"]
+    c: 0
+    why: "Remove one leg and that attack fails."
+  - q: "Fencing untrusted content in tags\u2026"
+    a: ["Lowers the odds but does not guarantee safety", "Makes injection impossible", "Is useless", "Encrypts the data"]
+    c: 0
+    why: "Layer it with approvals and least privilege."
+  - q: "How does this course's nightly eval avoid storing an API key?"
+    a: ["Workload identity federation with short-lived tokens", "It hides the key in the README", "It uses no model", "It asks Vik every night"]
+    c: 0
+    why: "GitHub proves who the job is; Anthropic issues a token that expires in minutes."
 updated: "2026-12-01"
 ---
 ## Story
