@@ -16,12 +16,12 @@
     "curriculum": "tsx scripts/build-curriculum.ts"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261129.1",
+    "@cloudflare/workers-types": "^5.20261210.1",
     "@types/node": "^26",
     "axe-core": "^4.14.1",
-    "marked": "^18.4.0",
+    "marked": "^18.4.1",
     "tsx": "^4",
-    "typescript": "^5.9",
+    "typescript": "^7.0",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
   },
