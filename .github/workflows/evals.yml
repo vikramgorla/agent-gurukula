@@ -37,6 +37,6 @@ jobs:
             | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE"
       - if: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
         run: npm ci && npm run eval
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ always() && vars.ANTHROPIC_FEDERATION_RULE_ID != '' }}
         with: { name: eval-results, path: examples/16-evals/evals/results }
